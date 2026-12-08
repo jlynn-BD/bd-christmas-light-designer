@@ -1,4 +1,5 @@
 <title>Christmas Light Designer Stack</title>
+<meta name="claude:search" content="A one-page technical map of the Christmas Light Designer app: who uses it, what runs in the browser, the Node.js backend on Render, and the outside services it calls. A table lists each tool, what it does, where it is called from and where it is billed. Reads like an architecture diagram or tech stack overview.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
@@ -84,7 +85,9 @@
 
   /* ---------- table ---------- */
   .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-  table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.9rem; }
+  table { border-collapse: collapse; width: 100%; min-width: 860px; font-size: 0.9rem; }
+  td.bill { font-size: 0.84rem; color: var(--ink-soft); }
+  td.bill b { color: var(--ink); font-weight: 600; }
   th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; background: var(--surface-2); }
   tr:last-child td { border-bottom: 0; }
@@ -172,19 +175,19 @@
     <h2 id="toolh">Tool by tool</h2>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>Tool</th><th>What it does here</th><th>Called from</th></tr></thead>
+        <thead><tr><th>Tool</th><th>What it does here</th><th>Called from</th><th>Billing: cost and where to see it</th></tr></thead>
         <tbody>
-          <tr><td>Render</td><td>Hosts the whole app. Starter plan, $7 per month, one instance that does not sleep.</td><td><span class="where">hosting</span></td></tr>
-          <tr><td>GitHub</td><td>Holds the code and triggers each deploy.</td><td><span class="where">development</span></td></tr>
-          <tr><td>Node.js + Express</td><td>The server: pages, API, passwords, usage limits, and background work such as PDFs and emails after a request finishes.</td><td><span class="where">Render</span></td></tr>
-          <tr><td>Google Gemini API</td><td>Generates four colour styles per photo, and adds package extras such as wreaths and tree lights.</td><td><span class="where">server</span></td></tr>
-          <tr><td>Neon Postgres</td><td>Stores leads (with their photos), journey analytics, team activity and recent AI usage per visitor.</td><td><span class="where">server</span></td></tr>
-          <tr><td>Resend</td><td>Sends every email from <code>christmaslead@trustblueduck.com</code>.</td><td><span class="where">server</span></td></tr>
-          <tr><td>GoHighLevel API v2</td><td>Creates or updates CRM contacts and adds notes, with tags that separate customers from sales-rep concepts.</td><td><span class="where">server</span></td></tr>
-          <tr><td>sharp</td><td>Converts AI pictures to JPEG (about 7 times smaller) and checks uploads.</td><td><span class="where">server</span></td></tr>
-          <tr><td>pdfkit</td><td>Builds the lead summary PDF and the customer-facing concept PDF.</td><td><span class="where">server</span></td></tr>
-          <tr><td>Nominatim</td><td>Address suggestions in the lead form.</td><td><span class="where">browser</span></td></tr>
-          <tr><td>WordPress</td><td>The main website, which embeds the customer app and resizes the frame to fit.</td><td><span class="where">iframe</span></td></tr>
+          <tr><td>Render</td><td>Hosts the whole app. Starter plan, $7 per month, one instance that does not sleep.</td><td><span class="where">hosting</span></td><td class="bill"><b>$7 per month</b>, flat<br>dashboard.render.com → Billing</td></tr>
+          <tr><td>GitHub</td><td>Holds the code and triggers each deploy.</td><td><span class="where">development</span></td><td class="bill">No usage charges for this app<br>github.com → Settings → Billing</td></tr>
+          <tr><td>Node.js + Express</td><td>The server: pages, API, passwords, usage limits, and background work such as PDFs and emails after a request finishes.</td><td><span class="where">Render</span></td><td class="bill">Free, open source</td></tr>
+          <tr><td>Google Gemini API</td><td>Generates four colour styles per photo, and adds package extras such as wreaths and tree lights.</td><td><span class="where">server</span></td><td class="bill"><b>Pay per use</b> from prepaid credits, a few cents per picture. Stops when credits run out.<br>aistudio.google.com → Billing, project “Christmas light” (on the other Google account)</td></tr>
+          <tr><td>Neon Postgres</td><td>Stores leads (with their photos), journey analytics, team activity and recent AI usage per visitor.</td><td><span class="where">server</span></td><td class="bill">Plan not confirmed, possibly free<br>console.neon.tech → Billing</td></tr>
+          <tr><td>Resend</td><td>Sends every email from <code>christmaslead@trustblueduck.com</code>.</td><td><span class="where">server</span></td><td class="bill">Plan not confirmed; the free tier covers a few thousand emails a month<br>resend.com → Settings → Billing</td></tr>
+          <tr><td>GoHighLevel API v2</td><td>Creates or updates CRM contacts and adds notes, with tags that separate customers from sales-rep concepts.</td><td><span class="where">server</span></td><td class="bill">Included in the existing GoHighLevel subscription</td></tr>
+          <tr><td>sharp</td><td>Converts AI pictures to JPEG (about 7 times smaller) and checks uploads.</td><td><span class="where">server</span></td><td class="bill">Free, open source</td></tr>
+          <tr><td>pdfkit</td><td>Builds the lead summary PDF and the customer-facing concept PDF.</td><td><span class="where">server</span></td><td class="bill">Free, open source</td></tr>
+          <tr><td>Nominatim</td><td>Address suggestions in the lead form.</td><td><span class="where">browser</span></td><td class="bill">Free, no account</td></tr>
+          <tr><td>WordPress</td><td>The main website, which embeds the customer app and resizes the frame to fit.</td><td><span class="where">iframe</span></td><td class="bill">The existing website, billed separately</td></tr>
         </tbody>
       </table>
     </div>
@@ -193,6 +196,7 @@
   <section aria-labelledby="noteh">
     <h2 id="noteh">Worth raising in the meeting</h2>
     <ul class="notes">
+      <li><b>Billing.</b> Only Gemini is billed by usage, and it stops the app when its credits run out. Turning on auto-reload in Gemini billing prevents that; the app emails an alert if it happens.</li>
       <li><b>One instance.</b> Usage limits are kept in memory and mirrored to Postgres, so running several instances would need shared state such as Redis.</li>
       <li><b>Model lifetime.</b> Google retires older Gemini models over time; the image model name is one line to change when that happens.</li>
       <li><b>Accounts.</b> The team and admin areas use shared passwords, not individual logins.</li>
